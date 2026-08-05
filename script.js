@@ -148,7 +148,8 @@ const SKILLS = {
     { sel: '.hero-statement',   y: 22,  dur: 2.00, delay: 1.24 },
     { sel: '.s1 .by',           y: 24,  dur: 2.00, delay: 1.58 },
     { sel: '.s1 .cta-row',      y: 24,  dur: 2.00, delay: 1.92 },
-    { sel: '#hero-wave-canvas', y:  0,  dur: 2.50, delay: 2.10 },
+    { sel: '.mobile-scroll-hint', y: 18, dur: 1.80, delay: 2.16 },
+    { sel: '#hero-wave-canvas', y:  0,  dur: 2.50, delay: 2.28 },
   ];
 
   const items = seq
