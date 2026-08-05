@@ -76,28 +76,24 @@ window.addEventListener('resize',  function(){
 /* ============================================== SKILLS */
 const SKILLS = {
   frontend: [
-    ['React', '5a'], ['Next.js', '4a'], ['TypeScript', '5a'], ['Vite', '3a'],
-    ['Astro', '2a'], ['Tailwind', '4a'], ['Framer Motion', '3a'], ['Radix UI', '3a'],
-    ['React Query', '4a'], ['Zustand', '3a']
+    ['Angular', 'web'], ['HTML', 'base'], ['CSS', 'base'], ['JavaScript', 'web'],
+    ['Tailwind', 'ui'], ['Interfaces responsivas', 'ux'], ['Consumo de APIs', 'rest']
   ],
   backend: [
-    ['Node.js', '6a'], ['Go', '3a'], ['Python', '4a'], ['Hono', '2a'],
-    ['tRPC', '3a'], ['Fastify', '3a'], ['GraphQL', '4a'], ['WebSockets', '4a'],
-    ['REST', '6a'], ['gRPC', '2a']
+    ['PHP', 'back'], ['APIs REST', 'integração'], ['Regras de negócio', 'core'], ['Autenticação', 'acesso'],
+    ['Manutenção de sistemas', 'suporte'], ['Correção de bugs', 'qualidade'], ['Performance', 'evolução'], ['Integrações bancárias', 'fintech']
   ],
   db: [
-    ['PostgreSQL', '6a'], ['Redis', '5a'], ['SQLite', '3a'], ['Prisma', '3a'],
-    ['Drizzle', '2a'], ['Supabase', '3a'], ['BigQuery', '2a'], ['MongoDB', '4a'],
-    ['ClickHouse', '2a']
+    ['MySQL', 'dados'], ['Modelagem relacional', 'db'], ['Consultas SQL', 'dados'], ['Cadastro e controle', 'gestão'],
+    ['Organização operacional', 'processos'], ['Painéis administrativos', 'gestão']
   ],
   tools: [
-    ['Git', '6a'], ['GitHub', '6a'], ['VS Code', '6a'], ['Figma', '5a'],
-    ['Linear', '4a'], ['Notion', '4a'], ['Postman', '5a'], ['Sentry', '4a'],
-    ['Storybook', '4a']
+    ['Git', 'versionamento'], ['GitHub', 'código'], ['VS Code', 'dev'], ['Postman', 'api'],
+    ['Scrum', 'ágil'], ['Kanban', 'fluxo'], ['Documentação', 'clareza'], ['Suporte técnico', 'operação']
   ],
   devops: [
-    ['Docker', '5a'], ['Kubernetes', '3a'], ['AWS', '4a'], ['Vercel', '4a'],
-    ['Fly.io', '2a'], ['Cloudflare', '3a'], ['Terraform', '2a'], ['GitHub Actions', '4a']
+    ['Zoho Creator', 'automação'], ['Fluxos empresariais', 'processos'], ['CRM empresarial', 'gestão'], ['Agendamentos', 'operação'],
+    ['Flutter', 'mobile'], ['APIs de terceiros', 'integração']
   ]
 };
 (function(){
@@ -149,8 +145,9 @@ const SKILLS = {
     { sel: '#nav',              y:  0,  dur: 1.70, delay: 0.00 },
     { sel: '.hero-corners',     y: 16,  dur: 2.00, delay: 0.45 },
     { sel: '.s1 .line',         y: 52,  dur: 2.30, delay: 0.88 },
-    { sel: '.s1 .by',           y: 24,  dur: 2.00, delay: 1.38 },
-    { sel: '.s1 .cta-row',      y: 24,  dur: 2.00, delay: 1.82 },
+    { sel: '.hero-statement',   y: 22,  dur: 2.00, delay: 1.24 },
+    { sel: '.s1 .by',           y: 24,  dur: 2.00, delay: 1.58 },
+    { sel: '.s1 .cta-row',      y: 24,  dur: 2.00, delay: 1.92 },
     { sel: '#hero-wave-canvas', y:  0,  dur: 2.50, delay: 2.10 },
   ];
 
@@ -314,6 +311,7 @@ const SKILLS = {
   var driver  = document.querySelector('.hero-driver');
   var groupA  = document.querySelector('.hero-group-a');
   var groupB  = document.querySelector('.hero-group-b');
+  var lede = document.querySelector('.hero-statement');
   var byEl    = document.querySelector('.s1 .by');
   var ctaRow  = document.querySelector('.s1 .cta-row');
   var corners = document.querySelector('.hero-corners');
@@ -339,6 +337,7 @@ const SKILLS = {
     groupB.style.transform = 'translateX('  + tx + 'px)';
     groupA.style.opacity   = op;
     groupB.style.opacity   = op;
+    if (lede) lede.style.opacity = map(p, 0.05, 0.48, 1, 0).toFixed(4);
     if (byEl)    byEl.style.opacity    = map(p, 0.07, 0.55, 1, 0).toFixed(4);
     if (ctaRow)  ctaRow.style.opacity  = map(p, 0.05, 0.55, 1, 0).toFixed(4);
     if (corners) corners.style.opacity = map(p, 0.0,  0.35, 1, 0).toFixed(4);
@@ -690,13 +689,13 @@ const SKILLS = {
   /* ── Rich fictional data for each project ───────────────────── */
   var PROJ_DATA = [
     {
-      longDesc: 'ZeroGrau nasceu de uma pergunta simples: é possível construir uma loja com alma de grife — identidade forte, experiência fluida, regras de negócio reais — sem usar frameworks ou plataformas prontas? A resposta está nessa loja. Da vitrine estilo lookbook com troca de foto no hover até o painel administrativo que controla pedidos, estoque e faturamento, cada detalhe foi pensado e construído do zero. Um e-commerce completo que funciona de verdade — e parece que foi feito por uma agência.',
-      visual: `<img src="assets/northwind.jpeg" alt="Northwind" style="width:min(88%,1100px);height:auto;max-height:78vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);object-fit:cover;display:block"/>`,
+      longDesc: 'ZeroGrau é uma loja online para uma marca de streetwear de inverno. O projeto combina uma vitrine visual inspirada em lookbook com recursos essenciais de compra, conta do cliente, carrinho, checkout e gestão interna, criando uma presença digital capaz de apresentar a coleção com impacto e organizar a operação comercial.',
+      visual: `<img src="assets/northwind.jpeg" alt="ZeroGrau" style="width:min(88%,1100px);height:auto;max-height:78vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);object-fit:cover;display:block"/>`,
       _visual_bak: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480"><rect width="480" height="480" fill="#0a0a0a"/><rect width="94" height="480" fill="#0d0d0d"/><rect x="11" y="18" width="72" height="22" rx="5" fill="#1a1304"/><text x="47" y="33" text-anchor="middle" font-size="9" fill="#d4a33f" font-family="monospace" font-weight="bold">NORTHWIND</text><rect x="11" y="54" width="72" height="26" rx="5" fill="#d4a33f22"/><rect x="18" y="63" width="6" height="6" rx="1" fill="#d4a33f"/><rect x="28" y="64" width="38" height="5" rx="2" fill="#d4a33f"/><rect x="28" y="92" width="36" height="5" rx="2" fill="#2a2a2a"/><rect x="28" y="110" width="44" height="5" rx="2" fill="#2a2a2a"/><rect x="28" y="128" width="26" height="5" rx="2" fill="#2a2a2a"/><rect x="28" y="146" width="38" height="5" rx="2" fill="#2a2a2a"/><rect x="104" y="14" width="86" height="52" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><rect x="196" y="14" width="86" height="52" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><rect x="288" y="14" width="86" height="52" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><rect x="380" y="14" width="86" height="52" rx="7" fill="#1a1304" stroke="#d4a33f33" stroke-width="1"/><text x="147" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#f5f5f5" font-family="monospace">R$42k</text><text x="147" y="54" text-anchor="middle" font-size="7" fill="#71717a" font-family="monospace">RECEITA MÊS</text><text x="239" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#f5f5f5" font-family="monospace">89%</text><text x="239" y="54" text-anchor="middle" font-size="7" fill="#71717a" font-family="monospace">CONCILIADO</text><text x="331" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#f5f5f5" font-family="monospace">14</text><text x="331" y="54" text-anchor="middle" font-size="7" fill="#71717a" font-family="monospace">EMPRESAS</text><text x="423" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#d4a33f" font-family="monospace">+12%</text><text x="423" y="54" text-anchor="middle" font-size="7" fill="#d4a33f88" font-family="monospace">VS ANTERIOR</text><rect x="104" y="78" width="248" height="148" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><text x="118" y="96" font-size="7" fill="#71717a" font-family="monospace">RECEITA MENSAL (R$)</text><line x1="118" y1="106" x2="340" y2="106" stroke="#1a1a1a" stroke-width="1"/><line x1="118" y1="128" x2="340" y2="128" stroke="#1a1a1a" stroke-width="1"/><line x1="118" y1="150" x2="340" y2="150" stroke="#1a1a1a" stroke-width="1"/><line x1="118" y1="172" x2="340" y2="172" stroke="#1a1a1a" stroke-width="1"/><line x1="118" y1="194" x2="340" y2="194" stroke="#1a1a1a" stroke-width="1"/><polygon points="122,200 158,172 194,184 230,155 266,165 303,137 340,143 340,208 122,208" fill="#d4a33f18"/><polyline points="122,200 158,172 194,184 230,155 266,165 303,137 340,143" fill="none" stroke="#d4a33f" stroke-width="2" stroke-linejoin="round"/><circle cx="340" cy="143" r="3.5" fill="#d4a33f"/><rect x="358" y="78" width="108" height="148" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><text x="372" y="96" font-size="7" fill="#71717a" font-family="monospace">DESPESAS</text><line x1="358" y1="102" x2="466" y2="102" stroke="#1a1a1a" stroke-width="1"/><text x="372" y="119" font-size="7" fill="#a1a1aa" font-family="monospace">Fornecedores</text><rect x="372" y="122" width="82" height="5" rx="2" fill="#1e1e1e"/><rect x="372" y="122" width="56" height="5" rx="2" fill="#d4a33f66"/><text x="372" y="139" font-size="7" fill="#a1a1aa" font-family="monospace">Infra cloud</text><rect x="372" y="142" width="82" height="5" rx="2" fill="#1e1e1e"/><rect x="372" y="142" width="20" height="5" rx="2" fill="#d4a33f44"/><text x="372" y="159" font-size="7" fill="#a1a1aa" font-family="monospace">Folha</text><rect x="372" y="162" width="82" height="5" rx="2" fill="#1e1e1e"/><rect x="372" y="162" width="68" height="5" rx="2" fill="#d4a33f55"/><text x="372" y="179" font-size="7" fill="#a1a1aa" font-family="monospace">Marketing</text><rect x="372" y="182" width="82" height="5" rx="2" fill="#1e1e1e"/><rect x="372" y="182" width="12" height="5" rx="2" fill="#d4a33f33"/><text x="372" y="199" font-size="7" fill="#a1a1aa" font-family="monospace">Outros</text><rect x="372" y="202" width="82" height="5" rx="2" fill="#1e1e1e"/><rect x="372" y="202" width="30" height="5" rx="2" fill="#d4a33f44"/><rect x="104" y="238" width="362" height="228" rx="7" fill="#111" stroke="#1e1e1e" stroke-width="1"/><text x="118" y="256" font-size="7" fill="#71717a" font-family="monospace">TRANSAÇÕES RECENTES</text><line x1="104" y1="262" x2="466" y2="262" stroke="#1e1e1e" stroke-width="1"/><rect x="112" y="270" width="42" height="13" rx="3" fill="#5cc18922"/><text x="133" y="280" text-anchor="middle" font-size="7" fill="#5cc189" font-family="monospace">CRÉDITO</text><text x="166" y="280" font-size="7" fill="#a1a1aa" font-family="monospace">Assinatura · Cliente ABC</text><text x="456" y="280" text-anchor="end" font-size="8" fill="#5cc189" font-family="monospace">+R$18.500</text><line x1="112" y1="288" x2="456" y2="288" stroke="#161616" stroke-width="1"/><rect x="112" y="296" width="42" height="13" rx="3" fill="#e06b6b22"/><text x="133" y="306" text-anchor="middle" font-size="7" fill="#e06b6b" font-family="monospace">DÉBITO</text><text x="166" y="306" font-size="7" fill="#a1a1aa" font-family="monospace">Folha · Junho</text><text x="456" y="306" text-anchor="end" font-size="8" fill="#e06b6b" font-family="monospace">-R$9.800</text><line x1="112" y1="314" x2="456" y2="314" stroke="#161616" stroke-width="1"/><rect x="112" y="322" width="42" height="13" rx="3" fill="#5cc18922"/><text x="133" y="332" text-anchor="middle" font-size="7" fill="#5cc189" font-family="monospace">CRÉDITO</text><text x="166" y="332" font-size="7" fill="#a1a1aa" font-family="monospace">Upsell Enterprise · XYZ</text><text x="456" y="332" text-anchor="end" font-size="8" fill="#5cc189" font-family="monospace">+R$7.600</text><line x1="112" y1="340" x2="456" y2="340" stroke="#161616" stroke-width="1"/><rect x="112" y="348" width="42" height="13" rx="3" fill="#e06b6b22"/><text x="133" y="358" text-anchor="middle" font-size="7" fill="#e06b6b" font-family="monospace">DÉBITO</text><text x="166" y="358" font-size="7" fill="#a1a1aa" font-family="monospace">Infraestrutura AWS</text><text x="456" y="358" text-anchor="end" font-size="8" fill="#e06b6b" font-family="monospace">-R$1.450</text><line x1="112" y1="366" x2="456" y2="366" stroke="#161616" stroke-width="1"/><rect x="112" y="374" width="42" height="13" rx="3" fill="#5cc18922"/><text x="133" y="384" text-anchor="middle" font-size="7" fill="#5cc189" font-family="monospace">CRÉDITO</text><text x="166" y="384" font-size="7" fill="#a1a1aa" font-family="monospace">Nova conta · PME Logística</text><text x="456" y="384" text-anchor="end" font-size="8" fill="#5cc189" font-family="monospace">+R$3.200</text><line x1="112" y1="392" x2="456" y2="392" stroke="#161616" stroke-width="1"/><rect x="112" y="400" width="42" height="13" rx="3" fill="#e06b6b22"/><text x="133" y="410" text-anchor="middle" font-size="7" fill="#e06b6b" font-family="monospace">DÉBITO</text><text x="166" y="410" font-size="7" fill="#a1a1aa" font-family="monospace">Fornecedor TI · Manutenção</text><text x="456" y="410" text-anchor="end" font-size="8" fill="#e06b6b" font-family="monospace">-R$4.200</text><line x1="112" y1="418" x2="456" y2="418" stroke="#161616" stroke-width="1"/><rect x="112" y="426" width="42" height="13" rx="3" fill="#5cc18922"/><text x="133" y="436" text-anchor="middle" font-size="7" fill="#5cc189" font-family="monospace">CRÉDITO</text><text x="166" y="436" font-size="7" fill="#a1a1aa" font-family="monospace">Renovação anual · DEF</text><text x="456" y="436" text-anchor="end" font-size="8" fill="#5cc189" font-family="monospace">+R$22.000</text></svg>`
     },
     {
-      longDesc: 'Lighthouse Auth nasceu da necessidade de um toolkit de autenticação para o edge — sem cold starts, sem dependências pesadas. Suporta sessões stateless via JWT com rotação automática, OAuth 2.0 com PKCE, RBAC granular por recurso e TOTP/WebAuthn para MFA. Integração nativa com Cloudflare Workers, Deno Deploy e Vercel Edge Functions. Distribuído como pacote open-source com 2.4k stars no GitHub e adotado por mais de 180 projetos em produção.',
-      visual: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480"><rect width="480" height="480" fill="#0a0a0a"/><rect x="14" y="14" width="220" height="452" rx="8" fill="#0f0f0f" stroke="#1e1e1e" stroke-width="1"/><rect x="14" y="14" width="220" height="30" rx="8" fill="#141414"/><circle cx="30" cy="29" r="4" fill="#2a2a2a"/><circle cx="44" cy="29" r="4" fill="#2a2a2a"/><circle cx="58" cy="29" r="4" fill="#2a2a2a"/><text x="115" y="33" text-anchor="middle" font-size="7" fill="#555" font-family="monospace">lighthouse-auth.ts</text><text x="24" y="62" font-size="7.5" fill="#71717a" font-family="monospace" font-style="italic">// OAuth 2.0 config</text><text x="24" y="78" font-size="7.5" fill="#d4a33f" font-family="monospace">export const</text><text x="82" y="78" font-size="7.5" fill="#a1a1aa" font-family="monospace">auth = new</text><text x="24" y="94" font-size="7.5" fill="#f5c15d" font-family="monospace">  LighthouseAuth</text><text x="130" y="94" font-size="7.5" fill="#a1a1aa" font-family="monospace">({</text><text x="24" y="110" font-size="7.5" fill="#a1a1aa" font-family="monospace">  providers: [</text><text x="24" y="126" font-size="7.5" fill="#5cc189" font-family="monospace">    Google</text><text x="73" y="126" font-size="7.5" fill="#a1a1aa" font-family="monospace">({ clientId }),</text><text x="24" y="142" font-size="7.5" fill="#5cc189" font-family="monospace">    GitHub</text><text x="73" y="142" font-size="7.5" fill="#a1a1aa" font-family="monospace">({ clientId }),</text><text x="24" y="158" font-size="7.5" fill="#a1a1aa" font-family="monospace">  ],</text><text x="24" y="174" font-size="7.5" fill="#a1a1aa" font-family="monospace">  session:</text><text x="72" y="174" font-size="7.5" fill="#d4a33f" font-family="monospace">'jwt'</text><text x="95" y="174" font-size="7.5" fill="#a1a1aa" font-family="monospace">,</text><text x="24" y="190" font-size="7.5" fill="#a1a1aa" font-family="monospace">  mfa:</text><text x="53" y="190" font-size="7.5" fill="#d4a33f" font-family="monospace">true</text><text x="72" y="190" font-size="7.5" fill="#a1a1aa" font-family="monospace">,</text><text x="24" y="206" font-size="7.5" fill="#a1a1aa" font-family="monospace">  rbac:</text><text x="55" y="206" font-size="7.5" fill="#d4a33f" font-family="monospace">true</text><text x="24" y="222" font-size="7.5" fill="#a1a1aa" font-family="monospace">});</text><text x="24" y="248" font-size="7.5" fill="#71717a" font-family="monospace" font-style="italic">// Edge middleware</text><text x="24" y="264" font-size="7.5" fill="#d4a33f" font-family="monospace">export async function</text><text x="24" y="280" font-size="7.5" fill="#f5c15d" font-family="monospace">  authMiddleware</text><text x="122" y="280" font-size="7.5" fill="#a1a1aa" font-family="monospace">(req) {</text><text x="24" y="296" font-size="7.5" fill="#d4a33f" font-family="monospace">  const</text><text x="56" y="296" font-size="7.5" fill="#a1a1aa" font-family="monospace">session =</text><text x="24" y="312" font-size="7.5" fill="#d4a33f" font-family="monospace">    await</text><text x="60" y="312" font-size="7.5" fill="#a1a1aa" font-family="monospace">getSession(req);</text><text x="24" y="328" font-size="7.5" fill="#d4a33f" font-family="monospace">  if</text><text x="40" y="328" font-size="7.5" fill="#a1a1aa" font-family="monospace">(!session)</text><text x="24" y="344" font-size="7.5" fill="#d4a33f" font-family="monospace">    return</text><text x="64" y="344" font-size="7.5" fill="#a1a1aa" font-family="monospace">redirect(</text><text x="24" y="360" font-size="7.5" fill="#d4a33f" font-family="monospace">      '/login'</text><text x="80" y="360" font-size="7.5" fill="#a1a1aa" font-family="monospace">);</text><text x="24" y="376" font-size="7.5" fill="#d4a33f" font-family="monospace">  return</text><text x="60" y="376" font-size="7.5" fill="#a1a1aa" font-family="monospace">next();</text><text x="24" y="392" font-size="7.5" fill="#a1a1aa" font-family="monospace">}</text><rect x="248" y="80" width="218" height="316" rx="12" fill="#111" stroke="#1e1e1e" stroke-width="1"/><circle cx="357" cy="162" r="42" fill="#d4a33f14"/><circle cx="357" cy="162" r="30" fill="#d4a33f1e"/><text x="357" y="153" text-anchor="middle" font-size="22" fill="#d4a33f">&#9671;</text><text x="357" y="171" text-anchor="middle" font-size="9" fill="#d4a33f" font-family="monospace" font-weight="bold">AUTH</text><text x="357" y="220" text-anchor="middle" font-size="12" fill="#f5f5f5" font-family="sans-serif" font-weight="bold">Lighthouse Auth</text><text x="357" y="236" text-anchor="middle" font-size="7" fill="#71717a" font-family="monospace">AUTENTICAÇÃO SEGURA NO EDGE</text><rect x="268" y="248" width="178" height="26" rx="5" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1"/><text x="280" y="265" font-size="7.5" fill="#3d3d3d" font-family="monospace">email@empresa.com</text><rect x="268" y="282" width="178" height="26" rx="5" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1"/><text x="280" y="299" font-size="7.5" fill="#3d3d3d" font-family="monospace">••••••••••••</text><rect x="268" y="318" width="178" height="32" rx="6" fill="#d4a33f"/><text x="357" y="338" text-anchor="middle" font-size="9" fill="#0a0a0a" font-family="monospace" font-weight="bold">ENTRAR COM SSO</text><line x1="268" y1="366" x2="446" y2="366" stroke="#1e1e1e" stroke-width="1"/><text x="357" y="380" text-anchor="middle" font-size="7" fill="#3d3d3d" font-family="monospace">continuar com</text><rect x="268" y="386" width="82" height="24" rx="5" fill="#141414" stroke="#2a2a2a" stroke-width="1"/><text x="309" y="401" text-anchor="middle" font-size="8" fill="#a1a1aa" font-family="sans-serif">Google</text><rect x="362" y="386" width="82" height="24" rx="5" fill="#141414" stroke="#2a2a2a" stroke-width="1"/><text x="403" y="401" text-anchor="middle" font-size="8" fill="#a1a1aa" font-family="sans-serif">GitHub</text></svg>`
+      longDesc: 'Agenda Flow é uma plataforma de gestão sob medida para negócios de atendimento, como barbearias, salões, studios e clínicas de estética. O sistema centraliza agenda, clientes, serviços, equipe, financeiro, relatórios e notificações em um ambiente próprio, conectado a uma página de agendamento online e preparado para automações de WhatsApp que reduzem tarefas manuais e faltas.',
+      visual: `<img src="assets/agenda-flow/dashboard.png" alt="Dashboard do Agenda Flow" style="width:min(88%,1180px);height:auto;max-height:78vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);object-fit:cover;display:block"/>`
     },
     {
       longDesc: 'API de comércio eletrônico construída em Go para uma plataforma de moda com picos de 8k RPM em datas sazonais. Arquitetura event-driven com Kafka para processamento assíncrono de pedidos, cache em Redis com TTL adaptativo e circuit breakers via padrão Hystrix. 99.98% de uptime nos últimos 12 meses, processando R$ 12M/mês em volume transacional com latência p95 abaixo de 120ms mesmo sob picos de carga.',
@@ -718,19 +717,19 @@ const SKILLS = {
 
   var PROJ_META = [
     {
-      type: 'E-commerce · Full-stack', year: '2026', status: 'Coleção Inverno 26',
+      type: 'E-commerce · Moda', year: '2026', status: 'Coleção Inverno 26',
       highlights: [
-        { value: '7',      label: 'Páginas da loja (SPA)' },
-        { value: 'R$ 299', label: 'Frete grátis a partir de' },
-        { value: 'JWT',    label: 'Auth com refresh token automático' },
+        { value: 'Lookbook', label: 'Vitrine visual da coleção' },
+        { value: 'R$ 299',   label: 'Frete grátis a partir de' },
+        { value: 'Admin',    label: 'Pedidos, estoque e faturamento' },
       ],
     },
     {
-      type: 'Biblioteca OSS', year: '2025', status: '2.4k stars · GitHub',
+      type: 'Gestão sob medida · Atendimento', year: '2026', status: 'Agenda, CRM e financeiro',
       highlights: [
-        { value: '2.4k', label: 'Stars no GitHub' },
-        { value: '180+', label: 'Projetos em produção' },
-        { value: '0ms',  label: 'Cold start (edge-first)' },
+        { value: '24h',       label: 'Agendamento online disponível' },
+        { value: 'WhatsApp',  label: 'Confirmações e lembretes automáticos' },
+        { value: 'Gestão',    label: 'Agenda, clientes, equipe e caixa' },
       ],
     },
     {
@@ -770,15 +769,17 @@ const SKILLS = {
   /* ── Extra case-study data per project ───────────────────── */
   var PROJ_EXTRA = [
     {
-      subtitle: 'Uma loja de moda construída do zero — com identidade de grife e toda a estrutura de um e-commerce real.',
-      category: ['E-commerce', 'Full-stack', 'SPA'],
+      subtitle: 'Uma experiência de compra para streetwear de inverno, com vitrine editorial, fluxo de venda completo e gestão interna da operação.',
+      category: ['E-commerce', 'Moda', 'Gestão'],
       client: 'Projeto fictício · ZeroGrau',
-      role: 'Frontend, Backend, Design de produto',
+      role: 'Experiência de compra, Gestão da loja, Interface e operação',
       sections: [
-        { label: 'Visão Geral', title: 'Uma vitrine que parece editorial', text: 'A ZeroGrau é uma marca de streetwear para o inverno — Glacier Series, coleção Inverno 26. Mas mais do que um catálogo de produtos, é uma experiência: estética minimalista, tipografia de impacto e fotos que trocam entre frente e costas quando o cursor passa. Quem entra na loja não sente que está num "site de vendas". Sente que está navegando num editorial de moda.', src: 'assets/zerograu/3.jpeg', reverse: false },
-        { label: 'Desafio', title: 'Do zero, de propósito', text: 'A decisão de não usar React, Vue ou qualquer framework foi intencional. O objetivo era mostrar que é possível entregar uma experiência rica e completa — navegação sem recarregamento, carrinho persistente, checkout, controle de estoque e painel admin — dominando a web como ela é, sem depender de camadas extras. Quando você entende o fundamento, qualquer ferramenta nova vira detalhe.', src: 'assets/zerograu/1.jpeg', reverse: true },
-        { label: 'Solução', title: 'Uma loja que funciona de verdade', text: 'A ZeroGrau tem tudo que um e-commerce real precisa. O cliente navega, filtra produtos, adiciona ao carrinho, faz login, finaliza a compra — sem a página recarregar uma vez sequer. O carrinho persiste mesmo se fechar o browser. O estoque baixa automaticamente a cada pedido confirmado. Frete grátis entra sozinho acima de R$ 299. E se algo der errado no checkout, a transação desfaz tudo — sem deixar dado inconsistente no banco.', src: 'assets/zerograu/7.jpeg', reverse: false },
-        { label: 'Desenvolvimento', title: 'Produto com responsabilidade', text: 'No backend, Node.js com Express e banco SQLite — simples, sem dependência de servidor externo, fácil de rodar e auditar. As senhas nunca ficam expostas, a sessão se renova sozinha sem o usuário perceber e o acesso é separado entre clientes e administradores. O painel admin exibe faturamento, pedidos em aberto e produtos esgotados — e ainda simula como a loja aparece no celular, sem precisar abrir outro dispositivo.', src: 'assets/zerograu/6.jpeg', reverse: true },
+        { label: 'Visão Geral', title: 'Uma coleção apresentada como campanha', text: 'A primeira tela posiciona a ZeroGrau como uma marca de streetwear de inverno, não apenas como uma lista de produtos. O destaque para a Glacier Series, a composição visual das peças e a chamada para conhecer o drop criam uma entrada mais forte para a coleção.', src: 'assets/zerograu/4.jpeg', reverse: false },
+        { label: 'Catálogo', title: 'Produtos organizados para facilitar a escolha', text: 'O catálogo reúne as peças em uma grade limpa, com categorias, ordenação, contagem de produtos e navegação por linhas como jaquetas, moletons, camisetas e acessórios. Essa organização ajuda o cliente a encontrar rapidamente o que procura sem perder o impacto visual da marca.', src: 'assets/zerograu/2.jpeg', reverse: true },
+        { label: 'Vitrine', title: 'Compra rápida sem perder contexto', text: 'Na listagem de produtos, cada peça aparece com categoria, nome, preço e etiquetas como novo, sale e bestseller. A interação de compra rápida aproxima o usuário da conversão sem obrigar que ele interrompa a navegação pelo catálogo.', src: 'assets/zerograu/3.jpeg', reverse: false },
+        { label: 'Produto', title: 'Detalhes claros antes de adicionar à sacola', text: 'A página de produto apresenta imagens em destaque, preço, opções de cor, tamanhos disponíveis, guia de medidas, informações de frete e botão de adicionar à sacola. O objetivo é reduzir dúvidas no momento da decisão e deixar a compra mais segura para o usuário.', src: 'assets/zerograu/6.jpeg', reverse: true },
+        { label: 'Checkout', title: 'Finalização de compra objetiva', text: 'O checkout organiza a jornada em etapas de sacola, entrega, pagamento e confirmação. O resumo do pedido permanece visível ao lado dos dados do cliente, ajudando o usuário a acompanhar valores, produto selecionado e próxima ação com mais clareza.', src: 'assets/zerograu/7.jpeg', reverse: false },
+        { label: 'Experiência', title: 'Conteúdo visual que fortalece a marca', text: 'A área de lookbook amplia o papel do site além da venda direta. Ela mostra o estilo da coleção em uso, reforça a identidade urbana da ZeroGrau e cria uma experiência mais editorial, importante para marcas de moda que querem vender desejo, não só produto.', src: 'assets/zerograu/5.jpeg', reverse: true },
       ],
       gallery: [
         { src: 'assets/zerograu/4.jpeg', full: true },
@@ -788,33 +789,38 @@ const SKILLS = {
         { src: 'assets/zerograu/1.jpeg', full: false },
         { src: 'assets/zerograu/5.jpeg', full: true },
       ],
-      resultQuote: 'Uma loja com estética de grife, construída com cuidado de produto e solidez de engenharia.',
-      resultText: 'ZeroGrau é a prova de que software bem feito não depende de qual framework está na moda. Depende de entender o problema, tomar as decisões certas e executar com atenção em cada camada — da primeira tela até o último dado gravado no banco.',
+      resultQuote: 'Uma vitrine digital com cara de marca e estrutura para vender, acompanhar e organizar a operação.',
+      resultText: 'O ZeroGrau apresenta a coleção com impacto visual, guia o usuário por uma compra simples e dá ao negócio uma base para acompanhar pedidos, estoque e faturamento. O resultado é uma loja moderna, funcional, atrativa e alinhada à experiência que a marca quer transmitir.',
       projectUrl: '', githubUrl: '',
       video: 'assets/videoProjetoLoja.mp4',
     },
     {
-      subtitle: 'Toolkit de autenticação edge-first com suporte a OAuth, RBAC e MFA.',
-      category: ['Biblioteca OSS', 'TypeScript', 'Edge Computing'],
-      client: 'Open Source · GitHub',
-      role: 'Design de API, Implementação, Documentação',
+      subtitle: 'Um ecossistema sob medida para negócios que vivem de agenda, atendimento recorrente, relacionamento com clientes e controle diário da operação.',
+      category: ['Sistema de gestão', 'Agenda online', 'Automação'],
+      client: 'Negócios de atendimento · Barbearias, salões, studios e clínicas',
+      role: 'Produto, experiência de gestão e fluxos operacionais',
       sections: [
-        { label: 'Visão Geral', title: 'Auth nativo do edge', text: 'Adicione aqui a visão geral do Lighthouse Auth. Explique o que é e por que auth edge-first é relevante.', placeholder: 'Adicione screenshot da visão geral aqui', reverse: false },
-        { label: 'Desafio', title: 'Cold starts e latência', text: 'Adicione aqui o desafio. Explique as limitações de libs de auth tradicionais em runtimes de edge.', placeholder: 'Adicione diagrama do desafio aqui', reverse: true },
-        { label: 'Solução', title: 'JWT stateless + PKCE', text: 'Adicione aqui a solução. Explique o approach de sessões stateless e o fluxo OAuth com PKCE.', placeholder: 'Adicione screenshot da solução aqui', reverse: false },
-        { label: 'Desenvolvimento', title: 'Compatibilidade universal', text: 'Adicione aqui as decisões técnicas. Fale sobre o padrão de adapter para Cloudflare Workers, Deno e Vercel Edge.', placeholder: 'Adicione diagrama de arquitetura aqui', reverse: true },
+        { label: 'Visão Geral', title: 'O negócio inteiro em uma tela de controle', text: 'O dashboard dá ao dono uma leitura rápida do dia: faturamento, quantidade de agendamentos, ocupação da agenda, ticket médio, meta do mês, desempenho da equipe e próximos atendimentos. Em vez de depender de caderno, planilha e cálculo manual, a operação passa a ter uma visão centralizada para acompanhar o que está acontecendo.', src: 'assets/agenda-flow/dashboard.png', reverse: false },
+        { label: 'Agenda', title: 'Horários organizados por profissional e status', text: 'A agenda mostra os atendimentos por dia, profissional, horário e situação. O gestor consegue enxergar disponibilidade real, identificar encaixes, bloquear horários e acompanhar atendimentos pendentes, confirmados, em andamento, cancelados ou com falta. Para negócios com equipe, isso reduz confusão e evita perda de horário.', src: 'assets/agenda-flow/agenda.png', reverse: true },
+        { label: 'Clientes', title: 'CRM para relacionamento e retorno', text: 'A área de clientes guarda contatos, histórico de visitas, ticket médio, total gasto e tags como VIP, novo ou sumido. Com essa base, o negócio deixa de tratar cada atendimento como isolado e passa a identificar quem precisa voltar, quem compra mais e quem pode receber uma campanha de retorno pelo WhatsApp.', src: 'assets/agenda-flow/clientes.png', reverse: false },
+        { label: 'Serviços', title: 'Catálogo com preço, duração e margem', text: 'O catálogo organiza todos os serviços por categoria, preço, duração, profissionais habilitados e margem. Isso ajuda o dono a padronizar a operação, entender quais serviços são mais rentáveis e manter o agendamento conectado ao tempo real necessário para cada atendimento.', src: 'assets/agenda-flow/servicos.png', reverse: true },
+        { label: 'Equipe', title: 'Jornada, metas e comissões conectadas', text: 'A gestão de equipe reúne profissionais, especialidades, horários de trabalho, metas do mês, atendimentos do dia e percentual de comissão. Como essas informações alimentam a agenda e o financeiro, o dono ganha mais clareza sobre disponibilidade, produtividade e remuneração de cada pessoa.', src: 'assets/agenda-flow/equipe.png', reverse: false },
+        { label: 'Financeiro', title: 'Caixa, margem e projeção em tempo real', text: 'O financeiro consolida faturamento, despesas, resultado líquido, projeção do mês, formas de pagamento, origem da receita e destino dos custos. A proposta é tirar o controle do improviso e mostrar, com clareza, quanto o negócio realmente está gerando e para onde o dinheiro está indo.', src: 'assets/agenda-flow/financeiro.png', reverse: true },
+        { label: 'Relatórios & Alertas', title: 'Exportações e notificações para decidir melhor', text: 'A central de relatórios organiza exportações por área, como agendamentos, clientes, financeiro, vendas, estoque, equipe e marketing. O gestor consegue gerar arquivos em PDF, XLSX ou CSV e acompanhar alertas internos, deixando informações importantes prontas para análise, prestação de contas e tomada de decisão.', src: 'assets/agenda-flow/relatorios.png', reverse: false },
       ],
       gallery: [
-        { placeholder: 'Adicione exemplo de integração aqui', full: true },
-        { placeholder: 'Adicione diagrama do fluxo OAuth aqui', full: false },
-        { placeholder: 'Adicione interface de RBAC aqui', full: false },
-        { placeholder: 'Adicione tela de MFA aqui', full: false },
-        { placeholder: 'Adicione screenshot da documentação aqui', full: false },
-        { placeholder: 'Adicione resultado final aqui', full: true },
+        { src: 'assets/agenda-flow/dashboard.png', full: true },
+        { src: 'assets/agenda-flow/agenda.png', full: false },
+        { src: 'assets/agenda-flow/clientes.png', full: false },
+        { src: 'assets/agenda-flow/servicos.png', full: false },
+        { src: 'assets/agenda-flow/equipe.png', full: false },
+        { src: 'assets/agenda-flow/financeiro.png', full: true },
+        { src: 'assets/agenda-flow/relatorios.png', full: true },
       ],
-      resultQuote: 'Uma biblioteca de autenticação que respeita o edge — zero cold start, zero dependências pesadas.',
-      resultText: 'Adicione aqui o resultado final. Descreva métricas de adoção, impacto na comunidade e o que diferencia o Lighthouse Auth.',
+      resultQuote: 'Mais do que uma agenda: uma estrutura profissional para organizar, automatizar e fazer o atendimento crescer.',
+      resultText: 'O Agenda Flow reduz trabalho manual, diminui horários perdidos, centraliza informações importantes e dá ao dono mais controle sobre agenda, clientes, equipe, dinheiro e relatórios. O resultado é uma operação mais clara, menos dependente de improviso e preparada para atender melhor, vender mais e fidelizar clientes.',
       projectUrl: '', githubUrl: '',
+      video: 'assets/agenda-flow/video-demonstracao.mp4',
     },
     {
       subtitle: 'API de alta performance para e-commerce processando R$12M/mês com 99.98% de uptime.',
@@ -909,6 +915,86 @@ const SKILLS = {
       projectUrl: '', githubUrl: '',
     },
   ];
+
+  /* ── NAVALHA case-study override ─────────────────────────── */
+  PROJ_DATA[2] = {
+    longDesc: 'NAVALHA é uma landing page para uma barbearia premium em São Paulo. O projeto apresenta a marca com uma direção visual sofisticada, organiza os serviços, valoriza a galeria de trabalhos e conduz o visitante a um fluxo simples para escolher serviço, dia e horário do atendimento.',
+    visual: `<img src="assets/navalha/hero.png" alt="Página inicial da Navalha" style="width:min(88%,1180px);height:auto;max-height:78vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);object-fit:cover;display:block"/>`
+  };
+  PROJ_META[2] = {
+    type: 'Landing page · Barbearia', year: '2026', status: 'Conceito visual completo',
+    highlights: [
+      { value: '5 telas', label: 'Experiência apresentada no case' },
+      { value: '6 serviços', label: 'Opções claras para o cliente' },
+      { value: '1 fluxo', label: 'Agendamento direto e intuitivo' },
+    ],
+  };
+  PROJ_EXTRA[2] = {
+    subtitle: 'Uma presença digital de alto padrão para apresentar a barbearia, destacar seus serviços e transformar interesse em agendamento.',
+    category: ['Landing page', 'Barbearia', 'Agendamento'],
+    client: 'NAVALHA · Barbearia premium',
+    role: 'Direção visual, interface e jornada de agendamento',
+    sections: [
+      { label: 'Início', title: 'Uma entrada que traduz a experiência da marca', text: 'A página inicial combina uma imagem de atendimento em destaque, tipografia marcante e chamadas diretas para agendar ou conhecer as unidades. Os indicadores de unidades, história e comunidade ajudam a construir autoridade logo no primeiro contato.', src: 'assets/navalha/hero.png', reverse: false },
+      { label: 'Serviços', title: 'Serviços apresentados como escolhas de experiência', text: 'A grade organiza corte, barba e combinações em cartões visuais. Cada opção recebe imagem, nome e valor, deixando a decisão mais clara e mantendo a estética premium da marca em toda a navegação.', src: 'assets/navalha/servicos.png', reverse: true },
+      { label: 'Agendamento', title: 'Escolha de horário sem fricção', text: 'O fluxo separa a escolha do serviço, do dia e do horário, mantendo um resumo visível ao lado. Assim, o visitante entende cada etapa, confere o valor e confirma o atendimento com segurança.', src: 'assets/navalha/agendamentos.png', reverse: false },
+      { label: 'Galeria', title: 'Prova visual da qualidade do atendimento', text: 'A galeria reúne ambiente, ferramentas e resultados para mostrar a atmosfera da barbearia e reforçar a confiança antes do agendamento.', src: 'assets/navalha/fotosDaBarbearia.png', reverse: true },
+      { label: 'Contato', title: 'Informações essenciais para chegar e voltar', text: 'Endereço, horários, canais de contato, destaque da região e mapa aparecem juntos em uma seção objetiva, facilitando a decisão de visita e a localização da unidade.', src: 'assets/navalha/informacoes.png', reverse: false },
+    ],
+    gallery: [
+      { src: 'assets/navalha/hero.png', full: true },
+      { src: 'assets/navalha/servicos.png', full: false },
+      { src: 'assets/navalha/agendamentos.png', full: false },
+      { src: 'assets/navalha/fotosDaBarbearia.png', full: true },
+      { src: 'assets/navalha/informacoes.png', full: true },
+    ],
+    resultQuote: 'Uma landing page que faz a experiência NAVALHA começar antes mesmo da visita.',
+    resultText: 'O projeto une posicionamento de marca, apresentação de serviços, confiança visual e uma jornada de agendamento clara em uma experiência única, pensada para converter visitas em novos horários.',
+    projectUrl: '', githubUrl: '',
+    video: 'assets/navalha/video.mp4',
+  };
+
+  /* ── LUME case-study override ─────────────────────────────── */
+  PROJ_DATA[3] = {
+    longDesc: 'LUME é uma landing page para uma clínica de estética facial e corporal em São Paulo. O projeto apresenta a proposta da clínica por meio de uma direção visual delicada e sofisticada, organiza os tratamentos, destaca resultados e depoimentos, e conduz a visitante por um fluxo de agendamento claro e acolhedor.',
+    visual: `<img src="assets/lume/hero.png" alt="Página inicial da Clínica LUME" style="width:min(88%,1180px);height:auto;max-height:78vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);object-fit:cover;display:block"/>`
+  };
+  PROJ_META[3] = {
+    type: 'Landing page · Clínica de estética', year: '2026', status: 'Experiência visual completa',
+    highlights: [
+      { value: '7 telas', label: 'Jornada apresentada no case' },
+      { value: '5 áreas', label: 'Tratamentos em destaque' },
+      { value: '1 fluxo', label: 'Agendamento direto e intuitivo' },
+    ],
+  };
+  PROJ_EXTRA[3] = {
+    subtitle: 'Uma presença digital sensível e sofisticada para transformar o cuidado estético em uma jornada de descoberta, confiança e agendamento.',
+    category: ['Landing page', 'Estética', 'Agendamento'],
+    client: 'LUME · Clínica de estética facial e corporal',
+    role: 'Direção visual, interface e jornada de agendamento',
+    sections: [
+      { label: 'Início', title: 'O cuidado começa no primeiro contato', text: 'A página inicial usa uma imagem de tratamento em destaque, tipografia editorial e chamadas objetivas para traduzir a atmosfera acolhedora da clínica. O visitante entende rapidamente a proposta da LUME e encontra um caminho direto para agendar sua avaliação.', src: 'assets/lume/hero.png', reverse: false },
+      { label: 'Tratamentos', title: 'Serviços organizados como experiências de cuidado', text: 'A navegação apresenta skincare, modelagem corporal, emagrecimento, bioestimuladores e drenagem em cartões visuais. Essa estrutura facilita a descoberta dos serviços e permite que cada tratamento tenha sua proposta explicada com clareza.', src: 'assets/lume/tratamentos.jpeg', reverse: true },
+      { label: 'Resultados', title: 'Resultados que reforçam confiança', text: 'A seção de transformações organiza imagens de antes e depois lado a lado, com informações sobre o protocolo. O formato valoriza a evolução de cada caso e ajuda a construir confiança de forma transparente.', src: 'assets/lume/resultados.png', reverse: false },
+      { label: 'Depoimentos', title: 'A experiência contada por quem viveu', text: 'Os depoimentos adicionam prova social à jornada, destacando acolhimento, acompanhamento e percepção de resultado. A composição mantém a mesma linguagem visual leve e elegante da marca.', src: 'assets/lume/depoimentos.png', reverse: true },
+      { label: 'Espaço', title: 'Ambiente e cuidado em cada detalhe', text: 'A galeria apresenta momentos de atendimento e detalhes do espaço, antecipando a experiência presencial da clínica. As imagens criam proximidade e reforçam a sensação de bem-estar associada à LUME.', src: 'assets/lume/espaco.png', reverse: false },
+      { label: 'Agendamento', title: 'Uma jornada simples para marcar a avaliação', text: 'O agendamento foi estruturado em etapas: escolher o dia, definir o horário e confirmar os dados. Um resumo sempre visível deixa o processo claro e reduz fricção até a confirmação pelo WhatsApp.', src: 'assets/lume/agendamento.png', reverse: true },
+      { label: 'Contato', title: 'Informações práticas para a visita', text: 'Endereço, horários, WhatsApp, Instagram e mapa aparecem em uma seção objetiva e fácil de consultar. A página encerra a jornada com todos os canais necessários para a paciente chegar até a clínica.', src: 'assets/lume/informacoes.png', reverse: false },
+    ],
+    gallery: [
+      { src: 'assets/lume/hero.png', full: true },
+      { src: 'assets/lume/tratamentos.jpeg', full: true },
+      { src: 'assets/lume/resultados.png', full: false },
+      { src: 'assets/lume/depoimentos.png', full: false },
+      { src: 'assets/lume/espaco.png', full: true },
+      { src: 'assets/lume/agendamento.png', full: true },
+      { src: 'assets/lume/informacoes.png', full: true },
+    ],
+    resultQuote: 'Uma landing page que transforma o cuidado estético em uma experiência de marca antes mesmo da primeira visita.',
+    resultText: 'A LUME une identidade visual, apresentação de tratamentos, resultados, prova social e um fluxo de agendamento acessível em uma única experiência. O resultado é uma presença digital que acolhe, informa e conduz a visitante com clareza até o contato com a clínica.',
+    projectUrl: '', githubUrl: '',
+    video: 'assets/lume/video.mp4',
+  };
 
   /* ── Build normalized projects array ─────────────────────── */
   var projects = cards.map(function(card, i){
