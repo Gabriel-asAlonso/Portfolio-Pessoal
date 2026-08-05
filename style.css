@@ -497,7 +497,7 @@ h2.title em {
   mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 @media (max-width: 600px) {
-  #hero-wave-canvas { bottom: 26px; height: 180px; }
+  #hero-wave-canvas { bottom: 92px; height: 180px; }
 }
 
 /* ============================================================= SUMMARY == */
@@ -1616,7 +1616,7 @@ footer.foot {
   .hero-driver { height: 175vh; }
   .hero-stage { padding: 48px 18px 160px; }
   .hero-corners { display: none; }
-  .scene { padding: 0 18px; }
+  .scene { align-self: start; margin-top: 88px; padding: 0 18px; }
   .section { padding: 100px 18px 60px; }
   .contact { padding: 90px 18px 50px; }
   .s1-inner { gap: 18px; max-width: 100%; }
